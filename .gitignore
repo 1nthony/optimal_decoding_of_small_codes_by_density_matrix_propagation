@@ -1,0 +1,23 @@
+# Large data files (> 50 MB): distributed separately, see benchmarks/data/large/README.md
+benchmarks/data/large/*
+!benchmarks/data/large/README.md
+
+# Tesseract checkout and Bazel build (see benchmarks/README.md)
+benchmarks/third_party/tesseract-decoder/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Editors and OS
+.DS_Store
+.vscode/
+.idea/

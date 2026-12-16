@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "decoding-benchmarks"
+version = "1.0.0"
+description = "Decoder benchmarks, data and figures of the paper 'Optimal Decoding of Small Codes by Density Matrix Propagation'"
+readme = "README.md"
+# Tested with Python 3.13.2 (see .python-version).
+requires-python = ">=3.13,<3.14"
+# Versions pinned to the environment in which the results and figures were produced.
+# requirements.txt pins the complete environment, including Jupyter.
+dependencies = [
+    "numpy==1.26.4",
+    "scipy==1.15.2",
+    "pandas==2.2.3",
+    "matplotlib==3.10.0",
+    "SciencePlots==2.1.1",
+    "stim==1.14.0",
+    "sinter==1.14.0",
+    "PyMatching==2.2.2",
+    "stimbposd==0.0.1",
+    "ldpc==0.1.60",
+    "networkx==3.4.2",
+    "tqdm==4.67.1",
+    "CairoSVG==2.7.1",
+    "ipython==8.30.0",
+]
+
+[project.optional-dependencies]
+notebooks = [
+    "jupyter==1.1.1",
+    "nbconvert==7.17.1",
+    "ipykernel==6.29.5",
+]
+
+[tool.setuptools.packages.find]
+where = ["benchmarks/src"]
+
+[tool.ruff]
+line-length = 120
+extend-exclude = ["benchmarks/third_party"]
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = ["E203", "E402", "S307", "D203", "D213", "COM812"]

@@ -1,0 +1,71 @@
+R 0 1 2 3 4 5 6 7
+X_ERROR(0.000123) 0 1 2 3 4 5 6 7
+TICK
+CX 0 5 1 6 2 7
+PAULI_CHANNEL_2(4.1e-05, 0, 0, 4.1e-05, 4.1e-05, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0) 0 5 1 6 2 7
+X_ERROR(0.000123) 3 4
+TICK
+CX 3 5 4 6
+PAULI_CHANNEL_2(4.1e-05, 0, 0, 4.1e-05, 4.1e-05, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0) 3 5 4 6
+X_ERROR(0.000123) 0 1 2 7
+TICK
+CX 3 6 4 7
+PAULI_CHANNEL_2(4.1e-05, 0, 0, 4.1e-05, 4.1e-05, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0) 3 6 4 7
+X_ERROR(0.000123) 0 1 2 5
+TICK
+X_ERROR(0.000123) 5 6 7
+M 5 6 7
+DETECTOR(0, 0, 1) rec[-3]
+DETECTOR(2, 0, 1) rec[-2]
+DETECTOR(4, 0, 1) rec[-1]
+X_ERROR(0.000123) 0 1 2 3 4
+TICK
+R 5 6 7
+X_ERROR(0.000123) 5 6 7 0 1 2 3 4
+TICK
+CX 0 5 1 6 2 7
+PAULI_CHANNEL_2(4.1e-05, 0, 0, 4.1e-05, 4.1e-05, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0) 0 5 1 6 2 7
+X_ERROR(0.000123) 3 4
+TICK
+CX 3 5 4 6
+PAULI_CHANNEL_2(4.1e-05, 0, 0, 4.1e-05, 4.1e-05, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0) 3 5 4 6
+X_ERROR(0.000123) 0 1 2 7
+TICK
+CX 3 6 4 7
+PAULI_CHANNEL_2(4.1e-05, 0, 0, 4.1e-05, 4.1e-05, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0) 3 6 4 7
+X_ERROR(0.000123) 0 1 2 5
+TICK
+X_ERROR(0.000123) 5 6 7
+M 5 6 7
+DETECTOR(0, 3, 1) rec[-3] rec[-6]
+DETECTOR(2, 3, 1) rec[-2] rec[-5]
+DETECTOR(4, 3, 1) rec[-1] rec[-4]
+X_ERROR(0.000123) 0 1 2 3 4
+TICK
+R 5 6 7
+X_ERROR(0.000123) 5 6 7 0 1 2 3 4
+TICK
+CX 0 5 1 6 2 7
+PAULI_CHANNEL_2(4.1e-05, 0, 0, 4.1e-05, 4.1e-05, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0) 0 5 1 6 2 7
+X_ERROR(0.000123) 3 4
+TICK
+CX 3 5 4 6
+PAULI_CHANNEL_2(4.1e-05, 0, 0, 4.1e-05, 4.1e-05, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0) 3 5 4 6
+X_ERROR(0.000123) 0 1 2 7
+TICK
+CX 3 6 4 7
+PAULI_CHANNEL_2(4.1e-05, 0, 0, 4.1e-05, 4.1e-05, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0) 3 6 4 7
+X_ERROR(0.000123) 0 1 2 5
+TICK
+X_ERROR(0.000123) 5 6 7
+M 5 6 7
+DETECTOR(0, 6, 1) rec[-3] rec[-6]
+DETECTOR(2, 6, 1) rec[-2] rec[-5]
+DETECTOR(4, 6, 1) rec[-1] rec[-4]
+X_ERROR(0.000123) 0 1 2 3 4
+M 0 1 2 3 4
+DETECTOR(4, 9, 1) rec[-6] rec[-1] rec[-3]
+DETECTOR(2, 9, 1) rec[-7] rec[-1] rec[-2] rec[-4]
+DETECTOR(0, 9, 1) rec[-8] rec[-2] rec[-5]
+OBSERVABLE_INCLUDE(0) rec[-2]
+OBSERVABLE_INCLUDE(1) rec[-1]
