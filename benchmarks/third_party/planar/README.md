@@ -17,19 +17,3 @@ reference "Planar" in the appendix "Decoder settings").
 
 The rest of the upstream repository (other experiment scripts and notebooks) is not included.
 `decoding_benchmarks.decoders.run_planar_repetition_code` imports these files; nothing needs to be installed.
-
-## License
-
-**The upstream repository has no license file**, and the copyright of this code belongs to its authors.
-TODO (before making this repository public): obtain the authors' permission to redistribute this copy,
-or remove this folder and fetch the code from upstream instead, for example:
-
-```bash
-git clone https://github.com/CHY-i/planar.git /tmp/planar
-git -C /tmp/planar checkout 93d6c648b58d5cdd3394e9fd139f97000d483679
-cp -r /tmp/planar/planar benchmarks/third_party/planar/
-mkdir -p benchmarks/third_party/planar/experiments
-cp /tmp/planar/experiments/codes.py benchmarks/third_party/planar/experiments/
-```
-
-If you use Planar, please cite the paper above.

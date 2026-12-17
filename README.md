@@ -32,13 +32,13 @@ that a small fraction of syndrome histories accounts for most of the logical err
 ├── pyproject.toml       Python package of the benchmarks, with pinned direct dependencies
 ├── requirements.txt     complete pinned environment (Python 3.13.2)
 ├── .python-version      Python version
-├── dmp_decoder/         the DMP decoder (implementation to be added)
+├── dmp_decoder/         the DMP decoder
 └── benchmarks/          everything else behind the paper
     ├── notebooks/       simulation notebooks (one per code family) and the notebook making the figures
     ├── src/decoding_benchmarks/   circuits, noise models, decoder wrappers, data-file helpers
     ├── data/            circuits, raw results and derived data, by code family and noise model
     ├── figures/         the figures of the paper (PDF), and the sources of the drawings (SVG)
-    └── third_party/     the Planar decoder (vendored); the Tesseract build goes here
+    └── third_party/     the Planar and Tesseract decoders
 ```
 
 - [`dmp_decoder/README.md`](dmp_decoder/README.md): the DMP decoder, which produced all the DMP results in
@@ -52,7 +52,7 @@ You need Python 3.13 (tested with 3.13.2) and, for the drawings of Figures 11–
 (`brew install cairo` on macOS, `apt install libcairo2` on Debian/Ubuntu).
 
 ```bash
-git clone <this repository's URL>
+git clone https://github.com/1nthony/optimal_decoding_of_small_codes_by_density_matrix_propagation.git
 cd optimal_decoding_of_small_codes_by_density_matrix_propagation
 python3.13 -m venv .venv
 source .venv/bin/activate
@@ -62,9 +62,6 @@ pip install -r requirements.txt
 `requirements.txt` pins the complete environment in which the results were produced, including Jupyter.
 It also installs the package `decoding_benchmarks` (`benchmarks/src/`) in editable mode, so the notebooks work
 from any working directory. For the pinned direct dependencies only, use `pip install -e ".[notebooks]"` instead.
-
-numpy 1.26.4 and stim 1.14.0 have no prebuilt wheels for Python 3.13, so pip compiles them, which takes a few
-minutes and needs a C/C++ compiler. See the header of `requirements.txt` if the macOS build cannot find the C++ headers.
 
 The Tesseract decoder is a command-line program built with Bazel. You only need it to re-run the Tesseract
 simulations; see [`benchmarks/README.md`](benchmarks/README.md#tesseract).
@@ -82,36 +79,19 @@ jupyter lab
   check that the code rebuilds the stored circuits and plot the stored results. They re-run the simulations only
   when `RUN_SIMULATIONS = True`, either as a quick smoke test or at the full settings of the paper.
 
-To run every notebook without opening Jupyter, writing the executed copies outside the repository:
-
-```bash
-cd benchmarks/notebooks
-for nb in *.ipynb; do jupyter nbconvert --to notebook --execute --output-dir /tmp/executed "$nb"; done
-```
-
 ## Code and data availability
 
 `benchmarks/` holds the code that generates the noisy circuits, runs the MWPM, BP+OSD, Tesseract and Planar
-decoders and makes the figures, together with the data shown in all figures. The DMP implementation will be
-added to `dmp_decoder/`. One data file, used by Figure 6, is too large for git: it will be downloadable from
-TODO (host to be chosen); see [`benchmarks/data/large/README.md`](benchmarks/data/large/README.md).
+decoders and makes the figures, together with the data shown in all figures. `dmp_decoder/` holds the DMP implementation. One data file, used by Figure 6, is too large for git: see [`benchmarks/data/large/README.md`](benchmarks/data/large/README.md).
 The decoder settings are given in the appendix "Decoder settings" of the paper.
 
 ## Citation
 
-TODO: complete with the arXiv identifier / journal reference once available.
-
 ```bibtex
-@article{optimal_decoding_dmp,
-  title   = {Optimal Decoding of Small Codes by Density Matrix Propagation},
-  author  = {Benois, Anthony and Cussenot, Pierre and Misguich, Gr{\'e}goire and Sangouard, Nicolas and Hansenne, Kiara},
-  journal = {TODO},
-  year    = {TODO},
-  note    = {TODO: arXiv identifier / DOI}
+@article{benois2026optimal,
+  title={Optimal Decoding of Small Codes by Density Matrix Propagation},
+  author={Benois, Anthony and Cussenot, Pierre and Misguich, Gr{\'e}goire and Sangouard, Nicolas and Hansenne, Kiara},
+  journal={arXiv preprint arXiv:2606.14455},
+  year={2026}
 }
 ```
-
-## License
-
-TODO: no license has been chosen yet. Third-party code in `benchmarks/third_party/` keeps its own terms;
-see [`benchmarks/third_party/planar/README.md`](benchmarks/third_party/planar/README.md).

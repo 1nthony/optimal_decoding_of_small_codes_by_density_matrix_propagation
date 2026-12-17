@@ -1,9 +1,6 @@
 # Large data files (not in git)
 
 Files of this folder are larger than 50 MB and are excluded from git (see `.gitignore`); only this README is tracked.
-Download them into this folder to remake the figures that use them.
-
-> **Download:** TODO: location to be chosen (e.g. Zenodo), with its DOI.
 
 | File | Size | SHA-256 | Produced by | Used by |
 |---|---|---|---|---|

@@ -34,7 +34,7 @@ benchmarks/
 │   └── large/           files over 50 MB, not in git (see large/README.md)
 ├── figures/             figNN_*.pdf: the figures of the paper; figNN_*.svg: sources of the drawings
 └── third_party/
-    ├── planar/          Planar decoder, vendored (see its README for attribution and license)
+    ├── planar/          Planar decoder
     └── tesseract-decoder/   the Tesseract build goes here (not in git, see below)
 ```
 
@@ -70,9 +70,6 @@ Notes:
   retouched by hand in Inkscape: larger vertices (Figure 11) and larger labels (Figures 13, 14). The graph and the
   circuit are the same. Figure 12 is the Stim drawing as is.
 - The PDFs in `figures/` are the versions used in the paper; `paper_figures.ipynb` overwrites the ones it makes.
-  Remade with the pinned environment, Figures 4, 5 and 6 are byte-identical to the paper's files (apart from the
-  creation date) and Figure 12 is pixel-identical. Figures 3, 7 and 8 match by eye; they differ only by shifts of
-  less than 0.1 pt in the layout.
 
 ## Data
 
@@ -155,8 +152,6 @@ Tesseract and Planar become slow at large $p$, which is why fewer shots were use
 
 Sampling is random (no fixed seed), so a re-run gives statistically consistent, not identical, numbers.
 
-The triangular code is called `ldpc` in earlier versions of this code; it is `triangular` here, as in the paper.
-
 ## Running the notebooks
 
 Every notebook runs top to bottom from the stored data, from any working directory:
@@ -201,7 +196,7 @@ They run through `sinter.collect`.
 
 ### Tesseract
 
-Tesseract is not a Python package: the notebooks call its command-line program, built with [Bazel](https://bazel.build).
+Tesseract is not used as a Python package: the notebooks call its command-line program, built with [Bazel](https://bazel.build).
 The paper used commit [`becf5a345a82671d8749dd759ff7bec6332ba74f`](https://github.com/quantumlib/tesseract-decoder/commit/becf5a345a82671d8749dd759ff7bec6332ba74f)
 of <https://github.com/quantumlib/tesseract-decoder> (2025-05-19, Apache-2.0 license). To build it where the notebooks look for it:
 
@@ -223,18 +218,7 @@ with a binary built from the commit above.
 
 ### Planar
 
-Planar is vendored in `third_party/planar/` (unmodified files from <https://github.com/CHY-i/planar>, commit `93d6c64`).
+Planar is in `third_party/planar/` (unmodified files from <https://github.com/CHY-i/planar>, commit `93d6c64`).
 See [`third_party/planar/README.md`](third_party/planar/README.md) for its authors and license status.
 It needs the circuit with the CNOT noise written as `DEPOLARIZE2` (`circuits.repetition_code_circuit_level_depolarize2`),
 which is the same noise model.
-
-## Code and data availability statement of the paper
-
-> The code used to generate the noisy circuits, to run the MWPM, BP+OSD, Tesseract and Planar decoders, and to
-> produce the figures, together with the data shown in all figures, is publicly available at TODO.
-> The implementation of DMP is available at TODO.
-
-This folder is the first part: circuits (`src/decoding_benchmarks/circuits.py`, `data/*/circuit_level/circuits/`),
-runs of the four sampling decoders (`notebooks/*_circuit_level.ipynb`), figures (`notebooks/paper_figures.ipynb`),
-and the data of all figures (`data/`). The one exception is the 1 GB file of Figure 6, which will be downloadable from TODO.
-The DMP implementation will be added to `../dmp_decoder/`.
