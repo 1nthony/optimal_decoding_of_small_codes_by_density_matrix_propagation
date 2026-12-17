@@ -2,7 +2,7 @@
 
 Code and data behind the paper *Optimal Decoding of Small Codes by Density Matrix Propagation*.
 
-> **Paper:** TODO: link (arXiv / journal) once available.
+> **Paper:** https://arxiv.org/abs/2606.14455
 
 ## What the paper does
 
