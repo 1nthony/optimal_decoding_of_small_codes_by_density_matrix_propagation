@@ -37,5 +37,18 @@ notebook recomputes what it uses from the table: `_rewards_dict.pkl` (640 MB, th
 
 ### Regenerating it
 
-Run the DMP decoder on the repetition code with $d = 5$, $r = 5$, $p = 10^{-3}$ and no pruning, and store every node of the
-syndrome tree with the columns above. TODO: exact command once the DMP implementation is in `dmp_decoder/`.
+Run the DMP decoder on the repetition code with $d = 5$, $r = 5$, $p = 10^{-3}$ and no pruning, which stores every node of the
+syndrome tree with the columns above (see `dmp_decoder/README.md`). From `dmp_decoder/`:
+
+```bash
+julia --project=triangular_T2 -e 'using Pkg; Pkg.instantiate()'
+DMP_D=5 DMP_R=5 julia -t 8 --project=triangular_T2 repetition/dmp_repetition.jl tree 1e-3
+```
+
+This writes `dmp_decoder/repetition/partial_syndromes_d5_r5_p0.001.csv` (about 1 GB), which is saved as the table of this folder with pandas:
+
+```python
+import pandas as pd
+df = pd.read_csv("dmp_decoder/repetition/partial_syndromes_d5_r5_p0.001.csv", dtype={"syndrome": str})
+df.to_pickle("benchmarks/data/large/2025-12-10,from=dmp,data=partial_syndromes,c=repetition,dist=5,r=5,p=0.001.pkl")
+```
