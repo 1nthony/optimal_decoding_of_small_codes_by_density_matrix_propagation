@@ -1,0 +1,13 @@
+#!/bin/bash
+# PBS job for run_surface.jl on one node: NCPUS - 1 Julia workers. Submit from this folder, e.g.
+#   qsub -l select=1:ncpus=9:mem=24gb -v RUN_ARGS="z 3 3.0 0" run_surface.pbs
+# (Z-memory, r = 3 rounds, p = 10^-3, exact). Adapt the queue and resources to your cluster.
+#PBS -N dmp_surface
+#PBS -q workq
+#PBS -j oe
+
+cd "$PBS_O_WORKDIR"
+export JULIA_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+
+echo "Starting on $(date): $NCPUS CPUs; arguments: $RUN_ARGS"
+NWORKERS=$(( ${NCPUS:-1} - 1 )) julia --project=. run_surface.jl $RUN_ARGS
